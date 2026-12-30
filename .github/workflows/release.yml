@@ -24,7 +24,7 @@ jobs:
           git push origin ${{ inputs.tag }}
 
       - name: Set up Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v6
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v6
         with:
           go-version: '1.25.x'
 
@@ -35,14 +35,14 @@ jobs:
         run: make docs-zip
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           tag_name: ${{ inputs.tag }}
           files: docs.zip
           generate_release_notes: true
 
       - name: Notify website
-        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4
+        uses: peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d # v4
         with:
           token: ${{ secrets.API_TOKEN_GITHUB }}
           repository: infinispan/infinispan.github.io
